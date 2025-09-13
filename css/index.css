@@ -1,0 +1,186 @@
+@media (max-width: 768px) {
+    
+* {
+    box-sizing: border-box;
+    font-family: 'Work Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+    body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(to top, rgba(30,35,38,.8), rgba(30,35,38,1)),
+                url(../img/fondo.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    height: 100vh;
+    }
+    header{
+        color:rgb(220, 158, 158);
+        position: relative;
+    }
+    header p{
+        text-align: right;
+        color:rgb(220, 158, 158);;
+        
+    }
+    header .logo{
+        text-align: left;
+    }
+      header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        45deg,
+        red, blue, deeppink, blue,
+        red, blue, deeppink, blue
+    );
+    background-size: 800%;
+    border-radius: 5px;
+    filter: blur(11px);
+    animation: glowing 15s linear infinite;
+        }
+    @keyframes glowing{
+            0% {
+                background-position: 0 0;
+            }
+            50% {
+                background-position: 400%;
+            }
+            100% {
+                background-position: 0 0;
+            }
+        }
+    .tarjeta{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 40px;
+    justify-content: center;
+}
+    .ecard{
+        background-color: rgb(0, 0, 0);
+        padding: 20px;
+        margin: auto;
+        border-radius: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: center;
+        padding: 10px 20px 20px 20px;
+        transition: transform 0.3s ease;
+        position: relative;
+    }
+    .ecard img{
+    margin-top: 40px;
+    border: 10px solid rgb(220, 158, 158);
+    display: block;
+    width: 80%;
+    margin: auto;
+    cursor: pointer;
+    border-radius: 100%;
+    perspective: 1000px;
+    transition: 0.5s ease;
+}
+.ecard img:active {
+    transform: translateY(-15px);
+
+}
+    .ecard .contenido h2{
+        color: rgb(232, 210, 210);
+    }
+    .ecard .contenido{
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .ecard h2{
+        margin: 10px 0 5px;
+        font-size: 20px;
+        color: #fff;
+    }
+    .ecard p{
+        font-size: 14px;
+        color: rgb(220, 158, 158);
+        text-align: center;
+    }
+    }
+    
+        .ecard::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        45deg,
+        red, blue, deeppink, blue,
+        red, blue, deeppink, blue
+    );
+    background-size: 800%;
+    border-radius: 35px;
+    filter: blur(11px);
+    animation: glowing 15s linear infinite;
+        }
+    @keyframes glowing{
+            0% {
+                background-position: 0 0;
+            }
+            50% {
+                background-position: 400%;
+            }
+            100% {
+                background-position: 0 0;
+            }
+        }
+
+.btn-love {
+      /* ocupa el ancho disponible */
+  margin: 20px auto;   /* auto lo centra en horizontal */
+  display: inline-block;
+  background: linear-gradient(45deg, rgb(220, 158, 158), #ff416c);
+  border: none;
+  border-radius: 50px;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 65, 108, 0.5);
+  text-decoration: none;
+  color: #fff; /* color del texto */
+}
+
+.btn-love:active {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 65, 108, 0.7);
+}
+
+.btn-love:active {
+  transform: scale(0.95);
+}
+.contenedor {
+  text-align: center;  /* centra los elementos inline-block */
+}
+
+
+footer{
+    color: rgb(220, 158, 158);
+    padding: 15px 0;
+    text-align: right;
+    position: relative;
+    width: 100%;
+}
+
