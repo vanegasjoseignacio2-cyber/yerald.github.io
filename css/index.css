@@ -24,8 +24,7 @@
     }
     header p{
         text-align: right;
-        color:rgb(220, 158, 158);;
-        
+        color: rgb(220, 158, 158) ;
     }
     header .logo{
         text-align: left;
@@ -40,8 +39,8 @@
     height: 100%;
     background: linear-gradient(
         45deg,
-        red, blue, deeppink, blue,
-        red, blue, deeppink, blue
+        rgb(242, 0, 255),rgb(231, 58, 182), deeppink, rgb(242,0, 255),
+        rgb(242, 0, 255),rgb(231, 58, 182), deeppink, rgb(242, 0, 255)
     );
     background-size: 800%;
     border-radius: 5px;
@@ -113,7 +112,6 @@
         color: rgb(220, 158, 158);
         text-align: center;
     }
-    }
     
         .ecard::before {
     content: "";
@@ -125,12 +123,12 @@
     height: 100%;
     background: linear-gradient(
         45deg,
-        red, blue, deeppink, blue,
-        red, blue, deeppink, blue
+         rgb(242, 0, 255),rgb(231, 58, 182), deeppink, rgb(242,0, 255),
+        rgb(242, 0, 255),rgb(231, 58, 182), deeppink, rgb(242, 0, 255)
     );
     background-size: 800%;
     border-radius: 35px;
-    filter: blur(11px);
+    filter: blur(18px);
     animation: glowing 15s linear infinite;
         }
     @keyframes glowing{
