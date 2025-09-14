@@ -14,22 +14,19 @@ function actualizarContador() {
 
 setInterval(actualizarContador, 1000);
 
-const imagenes = [
-  "./img/uno.jpg",
-  "./img/dos.jpg",
-  "./img/tres.jpg",
-  "./img/cuatro.jpg"
-];
-
+const imagenes = document.querySelectorAll("#galeria img");
 let indice = 0;
-const imgElement = document.getElementById("carrusel");
 
-setInterval(() => {
+function mostrarImagen() {
+  imagenes.forEach((img, i) => {
+    img.classList.remove("active");
+    if (i === indice) {
+      img.classList.add("active");
+    }
+  });
+
   indice = (indice + 1) % imagenes.length;
-  imgElement.style.opacity = 0;
+}
 
-  setTimeout(() => {
-    imgElement.src = imagenes[indice];
-    imgElement.style.opacity = 1;
-  }, 500); // tiempo de transición
-}, 3000); // cambia cada 3 segundos
+mostrarImagen(); // Mostrar la primera al inicio
+setInterval(mostrarImagen, 3000);
