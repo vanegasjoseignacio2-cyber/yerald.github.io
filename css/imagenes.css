@@ -1,115 +1,190 @@
-@media (max-width: 768px) {
-    
-* {
-    box-sizing: border-box;
-    font-family: 'Work Sans', sans-serif;
-    margin: 0;
-    padding: 0;
-}
-    body{
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    background: linear-gradient(to top, rgba(30,35,38,.8), rgba(30,35,38,1)),
-                url(../img/fondo.jpg);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    height: 100vh;
-    }
-    header{
-        color:rgb(220, 158, 158);
-        position: relative;
-    }
-    header p{
-        text-align: right;
-        color:rgb(220, 158, 158);;
-        
-    }
-    header .logo{
-        text-align: left;
-    }
-      header::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        45deg,
-        rgb(242, 0, 255),rgb(231, 58, 182), deeppink, rgb(242,0, 255),
-        rgb(242, 0, 255),rgb(231, 58, 182), deeppink, rgb(242, 0, 255)
-    );
-    background-size: 800%;
-    border-radius: 5px;
-    filter: blur(11px);
-    animation: glowing 15s linear infinite;
-        }
-    @keyframes glowing{
-            0% {
-                background-position: 0 0;
-            }
-            50% {
-                background-position: 400%;
-            }
-            100% {
-                background-position: 0 0;
-            }
-        }
-    }
-/* Contenedor principal que centra todo */
-.carrusel-container {
-  display: flex;
-  justify-content: center; 
-  align-items: center;    /* centra vertical (si le das altura al padre) */       /* opcional: pantalla completa */
+/* Los colores y las fuentes se definen en index.css */
+
+/* ---------- Borde de encaje entre secciones ---------- */
+.fotos, .contador { position: relative; }
+.fotos::before, .contador::before {
+  --onda: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
+  content: ""; position: absolute; inset: auto 0 calc(100% - 1px); z-index: 2;
+  height: calc(var(--onda) / 2);
+  background: radial-gradient(circle at 50% 100%, var(--fondo) calc(var(--onda) * 0.48), transparent calc(var(--onda) * 0.5)) 50% 100% / var(--onda) 100% repeat-x;
+  pointer-events: none;
 }
 
-/* Carrusel */
-#galeria {
-    margin-top: 30px;
+/* ---------- Fotos ---------- */
+.fotos {
+  --fondo: var(--rosa-500);
+  padding: clamp(3.5rem, 2.5rem + 4vw, 6rem) var(--borde) clamp(6rem, 5rem + 5vw, 9rem);
+  background: var(--fondo);
+}
+.fotos h2 {
+  margin-bottom: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  font-size: clamp(2.125rem, 1.5rem + 3vw, 3.75rem);
+  color: var(--noche-900); text-align: center;
+}
+.fotos h2:focus { outline: none; } /* recibe el foco solo al bajar desde la carta */
+.album {
+  display: grid; list-style: none;
+  grid-template: "a a" "b c" "f f" "d e" / 1fr 1fr;
+  gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  max-width: 40rem; margin-inline: auto;
+}
+.album li { grid-area: var(--area); rotate: var(--giro); min-width: 0; aspect-ratio: 3 / 4; }
+.album li:nth-child(1) { aspect-ratio: 4 / 5; }
+.album li:nth-child(4) { aspect-ratio: 4 / 3; }
+
+.foto {
+  position: relative; display: block; width: 100%; height: 100%;
+  border-radius: 1.1rem;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.foto img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  border: clamp(0.35rem, 0.25rem + 0.4vw, 0.6rem) solid white; border-radius: inherit;
+  background: var(--rosa-200);
+  box-shadow: 0 0.7rem 1.4rem -0.5rem oklch(0.250 0.120 350 / 0.55);
+  transition: scale 0.35s var(--suave), rotate 0.35s var(--suave), box-shadow 0.35s var(--suave);
+}
+.foto:focus-visible { outline-offset: 5px; border-radius: 1.1rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .foto:hover img {
+    scale: 1.035; rotate: calc(var(--giro) * -1);
+    box-shadow: 0 1.4rem 2.2rem -0.7rem oklch(0.250 0.120 350 / 0.65);
+  }
+  .album li:hover { z-index: 1; }
+}
+
+@media (min-width: 56rem) {
+  .album {
+    grid-template: "a a b c d" "a a f f e" / 1fr 1fr 1fr 1fr 1fr;
+    max-width: 84rem;
+  }
+  /* Las grandes toman el alto de sus vecinas */
+  .album li:nth-child(1), .album li:nth-child(4) { aspect-ratio: auto; }
+}
+
+/* ---------- Foto ampliada ---------- */
+.visor {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  border: 0; background: transparent; color: var(--rosa-50);
+  overflow: hidden; overscroll-behavior: contain;
+}
+.visor[open] { display: grid; place-items: center; }
+.visor::backdrop { background: transparent; }
+.visor-fondo { position: absolute; inset: 0; background: oklch(0.200 0.075 275 / 0.96); }
+.visor-foto {
   position: relative;
-  width: 350px;   /* tamaño fijo */
-  height: 380px;
-  overflow: hidden;
-  border-radius: 20px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  width: auto; height: auto;
+  max-width: min(100vw - 1.5rem, 75rem);
+  max-height: calc(100vh - 9.5rem); max-height: calc(100dvh - 9.5rem);
+  border-radius: 1rem;
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+}
+.visor-foto:active { cursor: grabbing; }
+.visor-boton {
+  position: absolute; z-index: 1;
+  display: grid; place-items: center; width: 3.25rem; height: 3.25rem;
+  border-radius: 50%; background: var(--mantequilla); color: var(--noche-900);
+  transition: background-color 0.2s;
+}
+.visor-boton:focus-visible { outline-color: var(--rosa-50); border-radius: 50%; }
+@media (hover: hover) { .visor-boton:hover { background: var(--mantequilla-osc); } }
+.visor-boton svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.visor-cerrar { top: max(0.75rem, env(safe-area-inset-top)); right: 0.75rem; }
+.visor-anterior, .visor-siguiente { bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+.visor-anterior { left: calc(50% - 7.25rem); }
+.visor-siguiente { right: calc(50% - 7.25rem); }
+.visor-cuenta {
+  position: absolute; bottom: max(0.75rem, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0;
+  line-height: 3.25rem; font-family: var(--letra-grande); font-size: 1rem; white-space: nowrap;
+}
+@media (min-width: 56rem) {
+  .visor-foto { max-width: min(100vw - 14rem, 75rem); }
+  .visor-anterior, .visor-siguiente { bottom: auto; top: calc(50% - 1.625rem); }
+  .visor-anterior { left: 2rem; }
+  .visor-siguiente { right: 2rem; }
 }
 
-/* Imágenes */
-#galeria img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;   
-  height: 100%;
-  object-fit: cover; 
-  opacity: 0;
-  transition: opacity 0.7s ease-in-out;
-  border-radius: 20px;
+/* ---------- Los dos relojes, partidos en diagonal ----------
+   Rosa claro = cuando se conocieron; azul noche = desde que son novios.
+   Celular: uno encima del otro, con el corte inclinado entre los dos.
+   Pantalla ancha: lado a lado, y el corte cruza toda la sección. */
+.contador {
+  --fondo: var(--rosa-200);
+  --aire: clamp(1.25rem, 0.75rem + 2.5vw, 3.5rem);
+  isolation: isolate;
+  background: var(--fondo); color: var(--noche-900);
+}
+.contador h2 { padding: clamp(3rem, 2.5rem + 2vw, 4.5rem) var(--aire) 0; text-align: center; }
+.contador h2 span {
+  display: inline-block; padding: 0.55em 1em 0.6em; rotate: -2deg;
+  border-radius: 0.9rem; background: var(--mantequilla); color: var(--noche-900);
+  font-size: clamp(1.375rem, 1rem + 1.9vw, 2.375rem);
+  box-shadow: 0 0.6rem 1.2rem -0.5rem oklch(0.250 0.120 350 / 0.5);
 }
 
-#galeria img.active {
-  opacity: 1;
+.historia { display: grid; justify-items: center; align-content: start; padding: 2.5rem var(--aire); }
+.historia h3 {
+  font-family: var(--letra-grande); font-weight: 400;
+  font-size: clamp(1.375rem, 1.1rem + 1.3vw, 2rem); line-height: 1.2;
+  text-align: center; text-wrap: balance;
+}
+.novios {
+  --corte: clamp(4rem, 18vw, 9rem);
+  padding-top: calc(var(--corte) + 2rem);
+  background: var(--noche-900); color: var(--rosa-50);
+  clip-path: polygon(0 var(--corte), 100% 0, 100% 100%, 0 100%);
+}
+.cierre { display: grid; justify-items: center; margin-top: -1px; padding: 1rem var(--aire) 2.5rem; background: var(--noche-900); }
+
+.conocimos { --corazon: var(--rosa-50); --cifra: var(--rosa-700); --cifra-menor: var(--rosa-700); --nombre: var(--noche-900); }
+.novios { --corazon: var(--noche-700); --cifra: var(--mantequilla); --cifra-menor: var(--rosa-300); --nombre: var(--rosa-100); }
+
+.reloj { width: 100%; max-width: 27rem; container-type: inline-size; margin-top: 1.25rem; font-family: var(--letra-grande); }
+.reloj-dias { position: relative; display: grid; place-items: center; width: 88%; margin-inline: auto; aspect-ratio: 100 / 92; }
+.corazon { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--corazon); }
+.dias { position: relative; display: grid; justify-items: center; margin-bottom: 8cqi; line-height: 1; }
+/* --n = cuántas cifras hay: así "1000 días" también cabe dentro del corazón */
+.dias .cifras { font-size: min(calc(58cqi / (var(--n, 3) * 0.74)), 28cqi); color: var(--cifra); }
+.dias .nombre { font-size: 7.5cqi; color: var(--cifra-menor); }
+
+.reloj-resto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 1.25rem; }
+.reloj-resto p { display: grid; justify-items: center; line-height: 1.2; }
+.reloj-resto .cifras { font-size: clamp(2rem, 13cqi, 3.5rem); color: var(--cifra-menor); }
+.reloj-resto .nombre { font-family: var(--letra-mano); font-size: clamp(1rem, 4.4cqi, 1.1875rem); color: var(--nombre); }
+
+@media (min-width: 56rem) {
+  .contador { position: relative; }
+  /* La mitad azul: de 62 % arriba a 38 % abajo */
+  .contador::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--noche-900);
+    clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%);
+  }
+  .contador::before {
+    background: linear-gradient(90deg, var(--rosa-200) calc(62% + 2px), var(--noche-900) 0);
+    -webkit-mask: radial-gradient(circle at 50% 100%, #000 calc(var(--onda) * 0.48), transparent calc(var(--onda) * 0.5)) 50% 100% / var(--onda) 100% repeat-x;
+    mask: radial-gradient(circle at 50% 100%, #000 calc(var(--onda) * 0.48), transparent calc(var(--onda) * 0.5)) 50% 100% / var(--onda) 100% repeat-x;
+  }
+  .historias { display: grid; grid-template-columns: 1fr 1fr; max-width: 90rem; margin-inline: auto; }
+  .historia { padding-block: 2rem 1rem; }
+  /* Cada uno se recuesta en su lado: el primero arriba, el segundo más abajo */
+  .conocimos { padding-right: 18%; }
+  .novios { padding-left: 10%; padding-top: 6.5rem; background: none; clip-path: none; }
+  .cierre { margin-top: 0; padding-block: 1.5rem 5.5rem; background: none; }
+  /* El pie se apoya sobre la sección para que la diagonal llegue hasta abajo */
+  .js .pie { position: relative; margin-top: -4.5rem; background: none; }
 }
 
+/* Cada cifra es una ventanita; la tira de números corre por dentro */
+.cifras { display: inline-flex; line-height: 1.2; }
+.cifra { display: block; width: 0.74em; height: 1.2em; overflow: hidden; text-align: center; }
+.cifra > span { display: block; }
+.cifra > span > span { display: block; height: 1.2em; }
 
-#tiempo {
-  color: rgb(220, 158, 158);          /* color rosado */
-  font-size: 20px;         /* tamaño del texto */
-  font-weight: bold;       /* negrita */
-  text-shadow: 1px 1px 4px rgba(0,0,0,0.3); /* sombrita */
-}
-.contador h2{
-    color: rgb(220, 158, 158);;
-}
-
-footer{
-    color: rgb(220, 158, 158);
-    padding: 15px 0;
-    text-align: right;
-    position: relative;
-    width: 100%;
+/* ---------- Pie ---------- */
+.pie {
+  margin-top: -1px; padding: 1rem var(--borde) max(1.5rem, env(safe-area-inset-bottom));
+  background: var(--noche-900); color: var(--rosa-300);
+  font-family: var(--letra-grande); font-size: 1rem; text-align: right;
 }

@@ -1,38 +1,175 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para Yeral</title>
-    <link rel="stylesheet" href="./css/index.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Para Yeral</title>
+  <meta name="description" content="Una carta para Yeral.">
+  <meta name="theme-color" content="#ffa3b8">
+  <link rel="icon" href="./img/para%20yeral.jpg" type="image/jpeg">
+
+  <!-- Con JavaScript la carta empieza dentro del sobre; sin él se lee directamente -->
+  <script>document.documentElement.classList.add('js')</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Mochiy+Pop+One&display=swap">
+
+  <link rel="stylesheet" href="./css/index.css">
+  <link rel="stylesheet" href="./css/imagenes.css">
+
+  <script defer src="./js/vendor/framer-motion-dom.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <script defer src="./js/vendor/canvas-confetti.js"></script>
+  <script defer src="./js/carta.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <script defer src="./js/galeria.js"></script>
+  <script defer src="./js/contador.js"></script>
 </head>
 <body>
-    <header>
-            <div class="logo">
-                <h1>J & Y</h1>
-                <p>16-02-2025</p> 
+  <header class="cabecera">
+    <p class="iniciales">J &amp; Y</p>
+    <time datetime="2025-02-16">16-02-2025</time>
+  </header>
+
+  <main>
+    <h1 class="solo-lector">Para Yeral</h1>
+
+    <!-- ============ EL SOBRE Y LA CARTA ============ -->
+    <section class="escena" id="carta" aria-label="La carta">
+
+      <div class="sobre-zona">
+        <button class="sobre" type="button" aria-label="Abrir el sobre para Yeral">
+          <span class="sobre-giro">
+
+            <span class="cara frente">
+              <span class="frente-papel">
+                <span class="destinataria"><span>Para</span> <span>Yeral</span></span>
+                <span class="estampilla"><img src="./img/imagen2%20yeral.jpg" width="736" height="654" alt=""></span>
+                <svg class="matasellos" viewBox="0 0 300 130" aria-hidden="true">
+                  <defs><path id="aro" d="M65 65m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs>
+                  <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+                    <circle cx="65" cy="65" r="60"/>
+                    <circle cx="65" cy="65" r="34" stroke-width="2.5"/>
+                    <path d="M134 35q14 -11 28 0t28 0t28 0t28 0t28 0M134 55q14 -11 28 0t28 0t28 0t28 0t28 0M134 75q14 -11 28 0t28 0t28 0t28 0t28 0M134 95q14 -11 28 0t28 0t28 0t28 0t28 0"/>
+                  </g>
+                  <path fill="currentColor" d="M65 82C51 71 45 65 45 57.500C45 51 50 47 55 47C59.500 47 63 49.500 65 53C67 49.500 70.500 47 75 47C80 47 85 51 85 57.500C85 65 79 71 65 82Z"/>
+                  <text fill="currentColor" font-size="17"><textPath href="#aro" textLength="262">J &amp; Y • 16-02-2025 •</textPath></text>
+                </svg>
+              </span>
+            </span>
+
+            <span class="cara dorso">
+              <span class="forro"></span>
+              <span class="hoja"></span>
+              <svg class="bolsillo" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+                <path class="pliegue-lado" d="M0 0L310 214L0 400Z"/>
+                <path class="pliegue-lado" d="M600 0L290 214L600 400Z"/>
+                <path class="pliegue-abajo" d="M0 400L276 200Q300 183 324 200L600 400Z"/>
+              </svg>
+              <span class="solapa">
+                <svg viewBox="0 0 600 250" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M14 0H586Q604 0 592 12L326 238Q300 260 274 238L8 12Q-4 0 14 0Z"/>
+                </svg>
+                <svg class="sello" viewBox="0 0 100 92" aria-hidden="true">
+                  <path d="M50 84C22 62 8 48 8 30C8 17 18 8 30 8C39 8 46 13 50 20C54 13 61 8 70 8C82 8 92 17 92 30C92 48 78 62 50 84Z"/>
+                </svg>
+              </span>
+            </span>
+
+          </span>
+        </button>
+        <p class="pista" aria-hidden="true">Toca el sobre</p>
+      </div>
+
+      <article class="carta" tabindex="-1" aria-labelledby="saludo">
+        <div class="carta-interior">
+          <div class="carta-franja"></div>
+          <div class="carta-kitty"><img src="./img/para%20yeral.jpg" width="1200" height="1200" alt="Hello Kitty abrazando un corazón rosado"></div>
+          <h2 id="saludo">Hola mi amor</h2>
+          <div class="carta-texto">
+            <p>Amor de mi vida, sé que tal vez hoy no fue un buen día para ti, sé que esto no sustituye una carta pero quise hacerte este pequeño detalle, quiero decirte que te amo mucho que aunque estés con raBia, te sigo amando de la misma forma mi reinita linda.</p>
+            <p><strong class="te-amo">TE AMO</strong> y quiero que siempre que veas esta página recuerdes lo mucho que lo hago mi princesita.</p>
+          </div>
+          <a class="boton boton-noche" href="#fotos">
+            Ver nuestras fotos
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ LAS FOTOS ============ -->
+    <section class="fotos" id="fotos" aria-labelledby="titulo-fotos">
+      <h2 id="titulo-fotos" tabindex="-1">Nuestras fotos</h2>
+      <ul class="album">
+        <li style="--area:a; --giro:-1.4deg"><button class="foto" type="button"><img src="./img/fondo.jpg" width="960" height="1280" loading="lazy" decoding="async" style="object-position:50% 50%" alt="Los dos abrazados en el reflejo de un arco de luz con flores rosadas"></button></li>
+        <li style="--area:b; --giro:1.6deg"><button class="foto" type="button"><img src="./img/img3.jpg" width="960" height="1280" loading="lazy" decoding="async" style="object-position:50% 60%" alt="Selfie de los dos con las cabezas juntas, de camisa celeste y vestido azul oscuro"></button></li>
+        <li style="--area:c; --giro:-1.8deg"><button class="foto" type="button"><img src="./img/img2.jpg" width="960" height="1280" loading="lazy" decoding="async" style="object-position:50% 60%" alt="Nuestras manos formando un corazón frente al atardecer en las montañas"></button></li>
+        <li style="--area:f; --giro:1deg"><button class="foto" type="button"><img src="./img/img6.jpg" width="1280" height="960" loading="lazy" decoding="async" style="object-position:50% 70%" alt="Los dos abrazados junto a un arco de globos rosados"></button></li>
+        <li style="--area:d; --giro:1.9deg"><button class="foto" type="button"><img src="./img/img5.jpg" width="960" height="1280" loading="lazy" decoding="async" style="object-position:50% 55%" alt="Selfie de los dos bajo el sol, muy juntos, entre plantas"></button></li>
+        <li style="--area:e; --giro:-1.5deg"><button class="foto" type="button"><img src="./img/img4.jpg" width="960" height="1280" loading="lazy" decoding="async" style="object-position:50% 50%" alt="Nuestras manos unidas formando un corazón bajo una luz morada"></button></li>
+      </ul>
+    </section>
+
+    <!-- ============ LOS DOS RELOJES ============
+         Para cambiar una fecha basta con editar data-inicio (año-mes-díaThora:minuto) -->
+    <section class="contador" id="contador" aria-labelledby="titulo-contador">
+      <h2 id="titulo-contador"><span>Nuestra historia juntos</span></h2>
+      <div class="historias">
+        <article class="historia conocimos" data-inicio="2025-02-16T00:00">
+          <h3>Desde que nos conocimos</h3>
+          <p class="solo-lector" data-lector></p>
+          <div class="reloj" aria-hidden="true">
+            <div class="reloj-dias">
+              <svg class="corazon" viewBox="0 0 100 92"><path d="M50 88C20 65 4 50 4 29C4 14 15 4 29 4C38 4 46 9 50 17C54 9 62 4 71 4C85 4 96 14 96 29C96 50 80 65 50 88Z"/></svg>
+              <p class="dias"><span class="cifras" data-unidad="dias"></span><span class="nombre">días</span></p>
             </div>
-        </nav>
-</header>
-    <div class="tarjeta">
-        <div class="ecard">
-            <img src="./img/para yeral.jpg" alt="hello kitty">
-            <div class="contenido">
-            <h2>Hola mi amor</h2>
-            <p>Amor de mi vida, sé que tal vez hoy no fue un buen día para tí,
-se que esto no sustituye una carta pero quise hacerte este pequeño detalle, quiero decirte que te amo mucho
-que aunque estés con raBia, te sigo amando de la misma forma mi reinita linda.
-TE AMO y quiero que siempre que veas esta página recuerdes lo mucho que lo hago mi princesita.
-            </p>
+            <div class="reloj-resto">
+              <p><span class="cifras" data-unidad="horas"></span><span class="nombre">horas</span></p>
+              <p><span class="cifras" data-unidad="minutos"></span><span class="nombre">minutos</span></p>
+              <p><span class="cifras" data-unidad="segundos"></span><span class="nombre">segundos</span></p>
             </div>
-        </div>
-        </div>
-        <div class="contenedor">
-        <a href="./imegenes.html" class="btn-love">Pulsa aquí</a>
-        </div>
-        <footer>
-            <p>20-07-2025</p>
-        </footer>
-    
+          </div>
+        </article>
+        <article class="historia novios" data-inicio="2025-07-20T15:59" data-celebra>
+          <h3>Desde que somos novios</h3>
+          <p class="solo-lector" data-lector></p>
+          <div class="reloj" aria-hidden="true">
+            <div class="reloj-dias">
+              <svg class="corazon" viewBox="0 0 100 92"><path d="M50 88C20 65 4 50 4 29C4 14 15 4 29 4C38 4 46 9 50 17C54 9 62 4 71 4C85 4 96 14 96 29C96 50 80 65 50 88Z"/></svg>
+              <p class="dias"><span class="cifras" data-unidad="dias"></span><span class="nombre">días</span></p>
+            </div>
+            <div class="reloj-resto">
+              <p><span class="cifras" data-unidad="horas"></span><span class="nombre">horas</span></p>
+              <p><span class="cifras" data-unidad="minutos"></span><span class="nombre">minutos</span></p>
+              <p><span class="cifras" data-unidad="segundos"></span><span class="nombre">segundos</span></p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="cierre">
+        <button class="boton boton-luz" id="releer" type="button">Leer la carta otra vez</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <time datetime="2025-07-20">20-07-2025</time>
+  </footer>
+
+  <!-- ============ FOTO AMPLIADA ============ -->
+  <dialog class="visor" id="visor" aria-label="Foto ampliada">
+    <div class="visor-fondo"></div>
+    <img class="visor-foto" alt="" draggable="false">
+    <button class="visor-boton visor-cerrar" type="button" aria-label="Cerrar" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="visor-boton visor-anterior" type="button" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="visor-boton visor-siguiente" type="button" aria-label="Foto siguiente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <p class="visor-cuenta" aria-live="polite"></p>
+  </dialog>
 </body>
 </html>

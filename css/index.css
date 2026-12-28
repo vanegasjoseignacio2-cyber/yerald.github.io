@@ -1,184 +1,273 @@
-@media (max-width: 768px) {
-    
-* {
-    box-sizing: border-box;
-    font-family: 'Work Sans', sans-serif;
-    margin: 0;
-    padding: 0;
-}
-    body{
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    background: linear-gradient(to top, rgba(30,35,38,.8), rgba(30,35,38,1)),
-                url(../img/fondo.jpg);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    height: 100vh;
-    }
-    header{
-        color:rgb(220, 158, 158);
-        position: relative;
-    }
-    header p{
-        text-align: right;
-        color: rgb(220, 158, 158) ;
-    }
-    header .logo{
-        text-align: left;
-    }
-      header::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        45deg,
-        rgb(242, 0, 255),rgb(231, 58, 182), deeppink, rgb(242,0, 255),
-        rgb(242, 0, 255),rgb(231, 58, 182), deeppink, rgb(242, 0, 255)
-    );
-    background-size: 800%;
-    border-radius: 5px;
-    filter: blur(11px);
-    animation: glowing 15s linear infinite;
-        }
-    @keyframes glowing{
-            0% {
-                background-position: 0 0;
-            }
-            50% {
-                background-position: 400%;
-            }
-            100% {
-                background-position: 0 0;
-            }
-        }
-    .tarjeta{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding: 40px;
-    justify-content: center;
-}
-    .ecard{
-        background-color: rgb(0, 0, 0);
-        padding: 20px;
-        margin: auto;
-        border-radius: 40px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        text-align: center;
-        padding: 10px 20px 20px 20px;
-        transition: transform 0.3s ease;
-        position: relative;
-    }
-    .ecard img{
-    margin-top: 40px;
-    border: 10px solid rgb(220, 158, 158);
-    display: block;
-    width: 80%;
-    margin: auto;
-    cursor: pointer;
-    border-radius: 100%;
-    perspective: 1000px;
-    transition: 0.5s ease;
-}
-.ecard img:active {
-    transform: translateY(-15px);
+/* =====================================================================
+   COLOR
+   Tres tonos sacados de las fotos, repartidos 60 / 30 / 10:
+     rosa         (globos y flores)        60 %  -> fondos
+     azul noche   (el vestido)             30 %  -> texto y sección final
+     mantequilla  (la luz del arco)        10 %  -> lo que debe brillar
+   Rosa y mantequilla son cálidos; el azul es el contraste frío.
+   En oklch(claridad saturación tono) el tono casi no cambia dentro de
+   cada familia: solo sube o baja la claridad.
+   ===================================================================== */
+:root {
+  --rosa-50:  oklch(0.968 0.016 5);
+  --rosa-100: oklch(0.925 0.040 5);
+  --rosa-200: oklch(0.868 0.074 5);
+  --rosa-300: oklch(0.805 0.112 5);
+  --rosa-500: oklch(0.650 0.200 8);
+  --rosa-700: oklch(0.470 0.175 10);
 
-}
-    .ecard .contenido h2{
-        color: rgb(232, 210, 210);
-    }
-    .ecard .contenido{
-        flex-grow: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-    .ecard h2{
-        margin: 10px 0 5px;
-        font-size: 20px;
-        color: #fff;
-    }
-    .ecard p{
-        font-size: 14px;
-        color: rgb(220, 158, 158);
-        text-align: center;
-    }
-    
-        .ecard::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        45deg,
-         rgb(242, 0, 255),rgb(231, 58, 182), deeppink, rgb(242,0, 255),
-        rgb(242, 0, 255),rgb(231, 58, 182), deeppink, rgb(242, 0, 255)
-    );
-    background-size: 800%;
-    border-radius: 35px;
-    filter: blur(18px);
-    animation: glowing 15s linear infinite;
-        }
-    @keyframes glowing{
-            0% {
-                background-position: 0 0;
-            }
-            50% {
-                background-position: 400%;
-            }
-            100% {
-                background-position: 0 0;
-            }
-        }
+  --noche-900: oklch(0.250 0.085 275);
+  --noche-700: oklch(0.350 0.110 275);
 
-.btn-love {
-      /* ocupa el ancho disponible */
-  margin: 20px auto;   /* auto lo centra en horizontal */
-  display: inline-block;
-  background: linear-gradient(45deg, rgb(220, 158, 158), #ff416c);
-  border: none;
-  border-radius: 50px;
-  padding: 12px 30px;
-  font-size: 16px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(255, 65, 108, 0.5);
-  text-decoration: none;
-  color: #fff; /* color del texto */
+  --mantequilla: oklch(0.900 0.130 92);
+  --mantequilla-osc: oklch(0.840 0.140 88);
+
+  --sombra: oklch(0.300 0.120 350 / 0.28);
+
+  --letra-grande: "Mochiy Pop One", "Arial Rounded MT Bold", sans-serif;
+  --letra-mano: "Klee One", "Segoe Print", "Comic Sans MS", cursive;
+
+  --borde: clamp(1.25rem, 0.75rem + 2.5vw, 3.5rem);
+  --suave: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.btn-love:active {
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 6px 20px rgba(255, 65, 108, 0.7);
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: var(--rosa-300);
+  accent-color: var(--rosa-700);
+  scrollbar-color: var(--rosa-700) var(--rosa-200);
+  scrollbar-gutter: stable; /* la carta no salta cuando aparece la barra */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-synthesis: none; /* sin negritas inventadas: Mochiy Pop One solo tiene un grosor */
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
-.btn-love:active {
-  transform: scale(0.95);
-}
-.contenedor {
-  text-align: center;  /* centra los elementos inline-block */
-}
-
-
-footer{
-    color: rgb(220, 158, 158);
-    padding: 15px 0;
-    text-align: right;
-    position: relative;
-    width: 100%;
+body {
+  position: relative;
+  color: var(--noche-900);
+  font-family: var(--letra-mano);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  overflow-x: clip;
 }
 
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h2 { font-family: var(--letra-grande); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+
+::selection { background: var(--mantequilla); color: var(--noche-900); }
+:focus-visible { outline: 3px solid var(--noche-900); outline-offset: 4px; border-radius: 0.5rem; }
+
+.solo-lector {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: absolute; inset: 0 0 auto; z-index: 3;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: max(1.1rem, env(safe-area-inset-top)) var(--borde) 0;
+  font-family: var(--letra-grande);
+}
+.iniciales { font-size: 1.625rem; line-height: 1.2; }
+.cabecera time { font-size: 1rem; }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 3.25rem; padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  font-family: var(--letra-grande); font-size: 1rem; line-height: 1.25;
+  text-align: center; text-decoration: none;
+  transition: background-color 0.2s, box-shadow 0.25s var(--suave);
+}
+.boton svg {
+  flex: none; width: 1.25em; height: 1.25em;
+  fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+  transition: translate 0.25s var(--suave);
+}
+.boton-noche { background: var(--noche-900); color: var(--rosa-50); }
+.boton-luz { background: var(--mantequilla); color: var(--noche-900); }
+.boton-luz:focus-visible { outline-color: var(--rosa-50); }
+@media (hover: hover) {
+  .boton-noche:hover { background: var(--noche-700); box-shadow: 0 0.6rem 1.2rem -0.4rem var(--sombra); }
+  .boton-luz:hover { background: var(--mantequilla-osc); }
+  .boton:hover svg { translate: 0 3px; }
+}
+
+/* ---------- Escena: mantel a cuadros ---------- */
+.escena {
+  --cuadro: clamp(2.5rem, 2rem + 2vw, 4rem);
+  --tela: oklch(0.805 0.112 5 / 0.55);
+  position: relative;
+  display: grid; place-items: center;
+  min-height: 100vh; min-height: 100svh;
+  padding: 5.5rem var(--borde) 6rem;
+  background-color: var(--rosa-200);
+  background-image:
+    linear-gradient(90deg, var(--tela) 50%, transparent 50%),
+    linear-gradient(var(--tela) 50%, transparent 50%);
+  background-size: var(--cuadro) var(--cuadro);
+  background-position: 50% 0;
+  overflow: clip;
+}
+
+/* Qué se ve en cada momento: cerrada -> abriendo -> abierta */
+.sobre-zona { display: none; }
+.js:not(.abierta) .sobre-zona { display: grid; }
+.js:not(.abriendo, .abierta) .carta,
+.js:not(.abierta) :is(.fotos, .contador, .pie) { display: none; }
+html:not(.js) .contador { display: none; } /* sin JavaScript no hay nada que contar */
+
+/* ---------- El sobre ---------- */
+.sobre-zona {
+  position: absolute; inset: 0 0 auto; z-index: 1;
+  height: 100vh; height: 100svh;
+  place-content: center; justify-items: center; gap: clamp(1.5rem, 5svh, 3rem);
+  padding: 4.5rem var(--borde) 2rem;
+}
+.sobre {
+  position: relative; container-type: inline-size;
+  width: min(100vw - 2 * var(--borde), 44rem, (100svh - 13rem) * 1.5);
+  min-width: 15rem;
+  aspect-ratio: 3 / 2;
+  rotate: -3deg;
+  -webkit-tap-highlight-color: transparent;
+}
+.sobre:focus-visible { outline-offset: 0.75rem; border-radius: 1rem; }
+.sobre-giro { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+.cara {
+  position: absolute; inset: 0; display: block;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+
+/* Frente: borde de correo aéreo */
+.frente {
+  padding: 2.6cqi; border-radius: 2.6cqi;
+  background: repeating-linear-gradient(-45deg,
+    var(--rosa-500) 0 3.2cqi, var(--rosa-50) 3.2cqi 5.4cqi,
+    var(--noche-700) 5.4cqi 8.6cqi, var(--rosa-50) 8.6cqi 10.8cqi);
+  box-shadow: 0 1.6cqi 4cqi -0.8cqi var(--sombra), 0 0.3cqi 0.8cqi var(--sombra);
+}
+.frente-papel { position: relative; display: block; height: 100%; border-radius: 1.2cqi; background: var(--rosa-50); }
+.destinataria {
+  position: absolute; left: 6cqi; bottom: 4.5cqi;
+  display: grid; justify-items: start;
+  font-family: var(--letra-grande); line-height: 1; text-align: left; color: var(--noche-900);
+}
+.destinataria span:first-child { font-size: 7cqi; margin-left: 0.6cqi; }
+.destinataria span:last-child { font-size: 21cqi; line-height: 1.12; color: var(--rosa-700); }
+
+/* Estampilla: el borde dentado es una máscara de agujeros sobre los filos */
+.estampilla {
+  --d: 1.7cqi;
+  position: absolute; top: 4cqi; right: 4cqi;
+  width: calc(var(--d) * 13); height: calc(var(--d) * 14);
+  padding: calc(var(--d) * 1.15);
+  background: white;
+  -webkit-mask:
+    linear-gradient(#000 0 0) center / calc(100% - var(--d)) calc(100% - var(--d)) no-repeat,
+    radial-gradient(circle, transparent 32%, #000 35%) calc(var(--d) / 2) calc(var(--d) / 2) / var(--d) var(--d);
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - var(--d)) calc(100% - var(--d)) no-repeat,
+    radial-gradient(circle, transparent 32%, #000 35%) calc(var(--d) / 2) calc(var(--d) / 2) / var(--d) var(--d);
+}
+.estampilla { background: var(--mantequilla); }
+.estampilla img { width: 100%; height: 100%; object-fit: cover; }
+.matasellos {
+  position: absolute; top: 7cqi; right: 15cqi; width: 40cqi;
+  rotate: -7deg; color: var(--noche-700); opacity: 0.82;
+  font-family: var(--letra-grande);
+}
+
+/* Dorso */
+.dorso { transform: rotateY(180deg); }
+.forro, .bolsillo, .solapa, .hoja { position: absolute; display: block; }
+.forro {
+  inset: 0; border-radius: 2.6cqi; z-index: 0;
+  background: var(--mantequilla-osc);
+  box-shadow: 0 1.6cqi 4cqi -0.8cqi var(--sombra), 0 0.3cqi 0.8cqi var(--sombra);
+}
+.hoja { inset: 5% 5% 6%; z-index: 2; border-radius: 1.4cqi; background: var(--rosa-50); }
+.bolsillo { inset: 0; z-index: 3; width: 100%; height: 100%; border-radius: 2.6cqi; overflow: hidden; }
+.pliegue-lado { fill: oklch(0.880 0.066 5); }
+.pliegue-abajo { fill: var(--rosa-100); filter: drop-shadow(0 -3px 5px oklch(0.300 0.120 350 / 0.22)); }
+.solapa {
+  inset: 0 0 auto; height: 62.5%; z-index: 4;
+  transform-origin: 50% 0;
+}
+.solapa > svg:first-child { width: 100%; height: 100%; overflow: visible; fill: var(--rosa-200); filter: drop-shadow(0 4px 6px oklch(0.300 0.120 350 / 0.28)); }
+.solapa.por-dentro { z-index: 1; }
+.solapa.por-dentro > svg:first-child { fill: var(--mantequilla); filter: none; }
+.solapa.por-dentro .sello { visibility: hidden; }
+.sello {
+  position: absolute; left: 50%; bottom: -6%; width: 17cqi; translate: -50% 0;
+  fill: var(--rosa-500); stroke: white; stroke-width: 7; stroke-linejoin: round;
+  overflow: visible; filter: drop-shadow(0 2px 3px var(--sombra));
+}
+
+.pista {
+  padding: 0.55rem 1.4rem; border-radius: 999px;
+  background: var(--noche-900); color: var(--rosa-50);
+  font-family: var(--letra-grande); font-size: 1rem; line-height: 1.4;
+}
+
+/* ---------- La carta ---------- */
+.carta {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 41rem;
+  border-radius: 1.25rem;
+  background: var(--rosa-50);
+  box-shadow: 0 1.5rem 3rem -1rem var(--sombra), 0 0.2rem 0.5rem var(--sombra);
+}
+.carta:focus { outline: none; }
+.carta-interior { display: grid; justify-items: center; padding: 0 clamp(1.25rem, 0.25rem + 5vw, 3.75rem) clamp(2rem, 1.5rem + 2vw, 3rem); }
+.carta-franja {
+  justify-self: stretch; height: 6rem;
+  margin-inline: calc(-1 * clamp(1.25rem, 0.25rem + 5vw, 3.75rem));
+  border-radius: 1.25rem 1.25rem 0 0;
+  background-color: var(--rosa-100);
+  background-image:
+    linear-gradient(90deg, oklch(0.650 0.200 8 / 0.42) 50%, transparent 50%),
+    linear-gradient(oklch(0.650 0.200 8 / 0.42) 50%, transparent 50%);
+  background-size: 1.5rem 1.5rem; background-position: 50% 0;
+}
+.carta-kitty {
+  width: clamp(8.5rem, 7rem + 6vw, 11rem); aspect-ratio: 1; margin-top: -4.25rem;
+  border: 0.4rem solid white; border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0.4rem 0.9rem -0.2rem var(--sombra);
+}
+/* El dibujo ya es un círculo con esquinas negras: se amplía para dejarlas fuera */
+.carta-kitty img { width: 100%; height: 100%; object-fit: cover; scale: 1.11; translate: 0 0.8%; }
+.carta h2 { margin-top: 1.25rem; font-size: clamp(1.875rem, 1.4rem + 2.2vw, 2.75rem); color: var(--rosa-700); text-align: center; }
+
+/* Papel rayado: el renglón mide lo mismo que la línea de texto */
+.carta-texto {
+  --renglon: 2.35rem;
+  width: 100%; margin: 1rem 0 2.25rem;
+  font-size: clamp(1.1875rem, 1.08rem + 0.5vw, 1.375rem);
+  line-height: var(--renglon);
+  background: linear-gradient(to top, var(--rosa-200) 1.5px, transparent 1.5px) 0 -0.35rem / 100% var(--renglon);
+}
+.carta-texto p { text-wrap: pretty; }
+.palabra { display: inline-block; }
+.te-amo {
+  padding: 0 0.3em; margin-left: -0.3em;
+  font-family: var(--letra-grande); font-weight: 400; color: var(--noche-900);
+  background: linear-gradient(var(--mantequilla) 0 0) 0 58% / 100% 72% no-repeat;
+  border-radius: 0.3em;
+}
+
+/* Pantallas bajitas (celular acostado) */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .sobre-zona { grid-auto-flow: column; align-items: center; padding-top: 3rem; }
+  .sobre { width: min(60vw, (100svh - 5.5rem) * 1.5); }
+}
